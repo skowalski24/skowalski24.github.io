@@ -46,7 +46,7 @@
         <a href="product-song-of-the-day.html" class="back-link">← Back to Song of the Day</a>
         <h1>Privacy Policy</h1>
         <p class="lead">Song of the Day</p>
-        <p class="legal-date">Last updated: September 9, 2026</p>
+        <p class="legal-date">Last updated: September 15, 2026</p>
       </div>
 
       <!-- Content -->
@@ -81,6 +81,7 @@
           </ul>
           <p>This content is associated with your account and used by the App's social features. Messages and song recommendations are delivered to the people or conversations you choose.</p>
           <p>Basic profile details remain available to other signed-in users, including when your account is private: username, display name, profile photo, bio, pronouns, selected badges and frame, and birthday month and day if supplied. Private Account controls follow requests; the in-app FAQ explains current visibility behavior.</p>
+          <p>Basic profile details can also be visible to people who open a shared profile or post link on the web, without signing in. Shared pages for private accounts show basic identity without posts or statistics. Shared pages for public accounts can show posts and statistics permitted by the account's settings.</p>
 
           <h3>1.3 Social &amp; Interaction Data</h3>
           <p>We collect information related to your interactions within the App, such as:</p>
@@ -100,11 +101,20 @@
             <li>Crash reports and account-linked diagnostic context</li>
             <li>Timezone information used to schedule notifications</li>
           </ul>
-          <p>This information is used to deliver notifications, fix bugs, and improve performance.</p>
+          <p>This information is used to deliver notifications, fix bugs, and improve performance. Diagnostic context can include app startup and loading times, named app actions, and whether an action succeeded, failed, timed out or was cancelled. Crash reporting can associate this context with your app account ID.</p>
 
           <h3>1.5 Music Services</h3>
           <p>Song of the Day uses Apple Music and iTunes services to search for songs and display track metadata, artwork, and available previews. Full songs open in Apple Music or Spotify when you choose a music-app link.</p>
+          <p>Song searches send query terms to Apple's catalog services. When a search is handled by our server search endpoints, our request logs can also contain the query terms. Profile searches send the terms you enter to our app services to find matching profiles.</p>
           <p>We do not collect or store passwords or login credentials for third-party music services.</p>
+
+          <h3>1.6 Reports and Support</h3>
+          <p>When you report a post, profile or message, we record your reason and any details you provide, the reporter's and reported account's identifying details, and a copy of the selected content for moderation review. Identifying details can include account IDs, usernames, display names, email addresses and profile-photo references.</p>
+          <p>A post report can include its caption, song metadata and image reference; a profile report can include bio and pronouns; a message report includes the selected message rather than the full conversation. These records are stored for support and moderation and may also be sent through our support email services.</p>
+          <p>Separately, the Report a Problem screen prepares a diagnostic summary containing the information you enter and app/build, operating-system and recent app-timing information. You can review and edit the summary before choosing to copy or share it. Creating the summary does not send it to us automatically. If you contact support, we receive the information you choose to send.</p>
+
+          <h3>1.7 Purchases</h3>
+          <p>If you make an in-app purchase, Apple or Google processes the payment. We receive purchase receipts or tokens for verification and keep purchase records, such as your app account ID, product, platform, transaction identifier and credit status, to provide the purchased feature and prevent duplicate redemption. Song of the Day does not receive your payment-card or bank-account details through this purchase flow.</p>
 
           <h2>2. How We Use Your Information</h2>
           <p>We use the information we collect to:</p>
@@ -115,8 +125,11 @@
             <li>Calculate streaks, statistics, badges, and music matches</li>
             <li>Send push notifications about activity and updates (if enabled)</li>
             <li>Maintain security and prevent misuse</li>
+            <li>Review reports, respond to support requests, and enforce our rules against misuse</li>
+            <li>Verify purchases and provide purchased features</li>
             <li>Improve the App's features and performance</li>
           </ul>
+          <p>We use notification settings, timezone information, activity counts and delivery status to schedule or group alerts. Quiet hours silence push alerts during the selected window while in-app Activity remains. A daily digest summarizes activity and message counts. You can manage these options in Notifications.</p>
           <p>We do not sell or rent your personal information.</p>
 
           <h2>3. Third-Party Services</h2>
@@ -127,18 +140,25 @@
             <li>Apple and Google notification services – device notification delivery</li>
             <li>Apple Music / iTunes – song search, metadata, artwork, and available previews</li>
             <li>Apple Music or Spotify – full songs opened through music-app links you choose</li>
+            <li>Apple App Store and Google Play – purchase processing and verification</li>
+            <li>Support email services, including Gmail (Google) – receiving and handling support and moderation correspondence</li>
           </ul>
           <p>These services may process information in accordance with their own privacy policies.</p>
 
           <h2>4. Data Storage &amp; Retention</h2>
-          <p>Your account data and content are stored on secure servers provided by our service partners.</p>
-          <p>We retain your data for as long as your account remains active.</p>
-          <p>You may:</p>
-          <ul>
-            <li>Delete individual posts at any time within the App</li>
-            <li>Delete your account from the App's settings</li>
-          </ul>
-          <p>When you delete your account, your profile and associated content will be deleted within a reasonable time, subject to any data we are legally required to retain for security or compliance purposes.</p>
+          <p>Your account data and content are stored with our service providers. You can delete individual posts or request account deletion from the App's settings.</p>
+          <p>Account deletion starts a process that removes your account and core content, including your profile, posts, uploaded media, authored messages and quoted copies, song recommendations and social connections. It also removes associated moderation reports, captured evidence, report-delivery records and queued email copies stored in our database. The App shows the request's progress and completion status. If a step fails, the request can be retried or reviewed with support. Other participants' own messages can remain.</p>
+
+          <h3>Records Handled Separately</h3>
+          <p>When your account is deleted, we remove account-identifying details from purchase records. We retain a limited record with a hashed purchase reference and redemption information to prevent the same store purchase from being credited again. These records have no scheduled expiry and remain while the service accepts historical purchase receipts for redemption.</p>
+          <p>We retain a limited account-deletion status record for 30 days after the deletion process completes so we can confirm its outcome and handle follow-up questions. It is then scheduled for automatic removal. Requests that have not completed remain available for retry and support review.</p>
+          <p>Support and moderation emails remain in our Gmail mailbox until we manually delete them. Deleting your app account does not automatically remove these email copies.</p>
+          <p>Diagnostic information is also handled by our diagnostic service provider. Firebase describes its Crashlytics retention practices in its <a href="https://firebase.google.com/support/privacy">privacy and security information</a>. A completed account-deletion request does not establish that every diagnostic or provider-backup copy has been removed.</p>
+          <p>Operational logs in our default Google Cloud log store are configured for 30-day retention. Required Google Cloud audit logs are retained for 400 days. Account deletion does not automatically remove these log entries. Operational logs can include technical request information and query terms from searches handled by our server search endpoints.</p>
+          <p>To request review and deletion of information handled separately, contact <a href="mailto:contact@madebyskows.com">contact@madebyskows.com</a>. See our <a href="legal-song-of-the-day-data-deletion.html">Data Deletion Request page</a> for the request process.</p>
+
+          <h3>Information on Your Device</h3>
+          <p>The App stores composer drafts and setup progress on your device. Saving a composer draft does not publish it; content you submit and settings or social actions you save use the App's online services.</p>
           <p>Uninstalling the App does not automatically delete your account or server-stored data.</p>
 
           <h2>5. Children's Privacy</h2>
