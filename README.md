@@ -40,7 +40,7 @@ The site is a studio site: each game has one player-facing product page, and the
 
 ## Writing voice
 
-Write for players first: plain, warm and specific, with humor used sparingly. Describe what the game is and why it is fun to play before anything about how it was made. Keep design thinking off the game pages; the About page is the place for how Skows works. Mention AI-assisted programming only where honesty calls for it (the About page). Avoid student, junior or job-seeker framing, invented player feedback, and capture disclaimers in visible copy.
+Write for players first: plain, warm and specific, with humor used sparingly. Describe what the game is and why it is fun to play before anything about how it was made. Keep design thinking off the game pages; the About page is the place for how Skows works. Avoid student, junior or job-seeker framing, invented player feedback, and capture disclaimers in visible copy.
 
 ## Publishing
 
