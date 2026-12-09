@@ -12,7 +12,8 @@
   try { preference = localStorage.getItem('skows-preview-motion'); } catch { /* Storage can be disabled. */ }
   let motionEnabled = preference === 'play' || (preference !== 'pause' && !reducedMotion.matches && !navigator.connection?.saveData);
   let viewerOpen = false;
-  let motionButton;
+  let motionIcon;
+  let motionLabel;
 
   function refreshMotion() {
     for (const el of motionImages) {
@@ -25,21 +26,21 @@
       const source = play ? el.dataset.motionSrc : el.dataset.poster;
       if (el.getAttribute('src') !== source) el.src = source;
     }
-    if (motionButton) {
-      motionButton.textContent = motionEnabled ? '❚❚' : '▶';
-      const label = motionEnabled ? 'Pause animated previews' : 'Play animated previews';
-      motionButton.setAttribute('aria-label', label);
-      motionButton.title = label;
-    }
+    if (motionIcon) motionIcon.textContent = motionEnabled ? '❚❚' : '▶';
+    if (motionLabel) motionLabel.textContent = motionEnabled ? 'Pause clips' : 'Play clips';
   }
 
   if (motionImages.length) {
     for (const img of motionImages) if (img.tagName === 'IMG') img.dataset.poster = img.getAttribute('src');
     const controls = document.createElement('div');
     controls.className = 'motion-controls';
-    motionButton = document.createElement('button');
+    const motionButton = document.createElement('button');
     motionButton.type = 'button';
     motionButton.className = 'motion-toggle';
+    motionIcon = document.createElement('span');
+    motionIcon.setAttribute('aria-hidden', 'true');
+    motionLabel = document.createElement('span');
+    motionButton.append(motionIcon, motionLabel);
     motionButton.addEventListener('click', () => {
       motionEnabled = !motionEnabled;
       try { localStorage.setItem('skows-preview-motion', motionEnabled ? 'play' : 'pause'); } catch { /* Optional preference. */ }
@@ -68,7 +69,19 @@
   // Carousels scroll natively; the arrow buttons move one slide at a time.
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('.carousel-track');
-    carousel.querySelectorAll('.carousel-btn').forEach((button) => {
+    const controls = carousel.querySelector('.carousel-controls');
+    const buttons = [...controls.querySelectorAll('.carousel-btn')];
+    const [previous, next] = buttons;
+    function syncControls() {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= end - 1;
+    }
+    track.addEventListener('scroll', syncControls, { passive: true });
+    window.addEventListener('resize', syncControls);
+    syncControls();
+    buttons.forEach((button) => {
       button.addEventListener('click', () => {
         const starts = [...track.querySelectorAll('.slide')].map((slide) => slide.offsetLeft - track.offsetLeft);
         const now = track.scrollLeft;
@@ -81,15 +94,15 @@
   });
 
   // Native dialogs provide keyboard focus containment, Escape, and a readable still.
-  const zoomImages = [...document.querySelectorAll('.case-image img, .case-cover img, .chart-figure img')];
+  const zoomImages = [...document.querySelectorAll('.gallery-media img, .case-image img, .case-cover img, .chart-figure img')];
   if (zoomImages.length && typeof HTMLDialogElement !== 'undefined') {
     const dialog = document.createElement('dialog');
     dialog.className = 'image-viewer';
-    dialog.setAttribute('aria-label', 'Expanded project image');
+    dialog.setAttribute('aria-label', 'Expanded screenshot');
     const bar = document.createElement('div');
     bar.className = 'image-viewer-head';
     const title = document.createElement('span');
-    title.textContent = 'A closer look';
+    title.textContent = 'Screenshot';
     const close = document.createElement('button');
     close.className = 'image-viewer-close';
     close.type = 'button';

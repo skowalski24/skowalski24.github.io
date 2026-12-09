@@ -24,11 +24,11 @@ The static checker verifies local URLs, fragments, heading structure, image attr
 The site is a studio site: each game has one player-facing product page, and the work speaks for itself. Every game uses the same components everywhere, in its own colours.
 
 - `tools/build-site.cjs`: generates `index.html`, `games.html`, the five game pages and the redirect stubs. **Edit game content there and rebuild** (`node tools/build-site.cjs`); hand edits to those generated files are overwritten.
-- Home (`index.html`) features IdleReach, then shows the rest of the catalog and studio news. `games.html` lists released titles, upcoming games, and demos. Game pages put play or download links next to the first preview and provide an overview, a gallery, support, and relevant policies below. About introduces the studio.
-- Update the `news` list in `tools/build-site.cjs` to add release and update notes to the homepage.
-- Logos and icons live in each game's `assets/` folder. The IdleReach and Dungeon Slots wordmarks are images rendered from the games' own pixel fonts (the font files are not in this repository; Coinslot's licence forbids that).
-- Shared components in `styles.css` include `stage` for game media, `band`, `game-tile`, `news-list`, `carousel` and the `gp-*` game page parts. Each game's colours come from `data-theme` (`idle`, `dungeon`, `sotd`, `coin`, `past`).
-- Header and footer: defined once in `tools/build-site.cjs`. The build also writes them into the hand-written pages (About, Contact, Legal), so every page matches. Game pages get the dark header in their own colours.
+- Home (`index.html`) features IdleReach, then shows the other available titles. Home and Games give upcoming titles and demos a compact section below the available catalog. Game pages pair a short pitch and platform links with a lead preview and a gallery, then link to support and applicable policies.
+- Each title's wordmark, cover, pitch, platform actions, and media choices live in `tools/build-site.cjs`. Keep each cover usable at narrow widths and add badges for destinations with public listings.
+- Logos and icons live in each game's `assets/` folder. The IdleReach and Dungeon Slots wordmarks are images rendered from the games' own pixel fonts. The IdleReach cover image is the game's existing Pixel Boy shoreline art from the [CC0 battlebacks pack](https://tale.itch.io/pixel-boy-battlebacks-pack).
+- Shared components in `styles.css` include the studio shell, title covers, product heroes, store links, and galleries. Each game's colours come from `data-theme` (`idle`, `dungeon`, `sotd`, `coin`, `past`).
+- The build writes a shared header, footer, and font link into the hand-written pages (About, Contact, Legal).
 - Video: any media item can take `video: 'assets/<Game>/clip.mp4'` next to its poster `src`. MP4 clips play like the GIFs (only while on screen, paused by the motion button, never with reduced motion) but are much sharper and smaller. Record new clips as MP4 when you can.
 - Share images: `assets/og/<game>.jpg` (1200×630, the game's logo over its art) are used when a page is linked in Discord, iMessage and similar apps. `assets/og/made-by-skows.jpg` covers Home, Games, About and Contact.
 - `404.html`: the not-found page GitHub Pages shows for missing URLs.
