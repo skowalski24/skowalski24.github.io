@@ -1,58 +1,49 @@
-# madebyskows
+# Made by Skows
 
-A professional static website for **madebyskows / Made by Skows LLC** — showcasing gameplay design, systems architecture, and indie game products.
+The website for Made by Skows, Stephen “Skows” Kowalski’s independent game and app studio. Built with static HTML, CSS, and progressive JavaScript. No install is required; after editing game content, run `node tools/build-site.cjs`.
 
-**Live Site**: [madebyskows.com](https://madebyskows.com)
-
-## Overview
-
-This is a clean, responsive, dark-themed portfolio and product showcase built with **vanilla HTML, CSS, and JavaScript**. No frameworks or build tools required — just pure web standards.
-
-### Key Features
-
-- ✨ **Responsive Design**: Mobile-first layout with semantic HTML5
-- 🎨 **Dark Theme**: Professional dark mode with excellent contrast and accessibility
-- 📧 **Contact Form**: Integrated with [Formsubmit.co](https://formsubmit.co) for email forwarding
-- ⚖️ **Legal Pages**: Global and product-specific Privacy & Terms templates
-- 🔍 **SEO Ready**: Meta tags, semantic markup, proper heading hierarchy
-- ♿ **Accessible**: ARIA labels, keyboard navigation, semantic HTML
-- ⚡ **No Dependencies**: Pure HTML/CSS/JS — fast load times, no build step required
-
-## Project Structure
-
-```
-madebyskows/
-├── index.html                              # Home / landing page
-# Made by Skows — Website
-
-Welcome to the public website for Made by Skows (madebyskows). This repository contains
-the static site that powers the GitHub Pages site: https://skowalski24.github.io
-
-What this repo contains
-- Static HTML pages and assets for the site
-- A single stylesheet (`styles.css`) and image/asset folders under `assets/`
-
-Quick update workflow
-- Edit files locally in this folder
-- Commit and push to `origin/main`:
+## Local preview
 
 ```powershell
-git add -A
-git commit -m "Describe your changes"
-git push origin main
+node tools/preview.mjs
 ```
 
-Authentication
-- HTTPS (default): Git will prompt for credentials (use a PAT for password). Install Git Credential Manager
-  (`git-credential-manager`) or enable `manager-core` so credentials are cached on Windows.
-- SSH (optional): add an SSH public key to your GitHub account and switch the remote to `git@github.com:skowalski24/skowalski24.github.io.git`.
+Open <http://127.0.0.1:4173>. The server binds only to the local machine. Set `PORT` to use another port. Refresh the browser after editing files.
 
-Privacy & history
-- This repository now uses a cleaned history for public release. Sensitive earlier commits have been
-  removed by resetting the repository history.
+## Validation
 
-Support / Contact
-- Open an issue on this repo or use the site's Contact page.
+```powershell
+node tools/check-site.mjs
+node --check site.js
+```
 
-License
-- Content on this site is © Made by Skows LLC. All rights reserved.
+The static checker verifies local URLs, fragments, heading structure, image attributes, and motion media dimensions. Also inspect the homepage, Games catalog, game pages, About, and Contact in a browser at desktop and phone widths. Check keyboard navigation, image enlargement, motion pause/resume, and reduced-motion behavior. A local contact-form check does not verify email delivery; avoid sending test submissions without a reason.
+
+## Structure
+
+The site is a studio site: each game has one player-facing product page, and the work speaks for itself. Every game uses the same components everywhere, in its own colours.
+
+- `tools/build-site.cjs`: generates `index.html`, `games.html`, the five game pages and the redirect stubs. **Edit game content there and rebuild** (`node tools/build-site.cjs`); hand edits to those generated files are overwritten.
+- Home (`index.html`) features IdleReach, then shows the rest of the catalog and studio news. `games.html` lists released titles, upcoming games, and demos. Game pages put play or download links next to the first preview and provide an overview, a gallery, support, and relevant policies below. About introduces the studio.
+- Update the `news` list in `tools/build-site.cjs` to add release and update notes to the homepage.
+- Logos and icons live in each game's `assets/` folder. The IdleReach and Dungeon Slots wordmarks are images rendered from the games' own pixel fonts (the font files are not in this repository; Coinslot's licence forbids that).
+- Shared components in `styles.css` include `stage` for game media, `band`, `game-tile`, `news-list`, `carousel` and the `gp-*` game page parts. Each game's colours come from `data-theme` (`idle`, `dungeon`, `sotd`, `coin`, `past`).
+- Header and footer: defined once in `tools/build-site.cjs`. The build also writes them into the hand-written pages (About, Contact, Legal), so every page matches. Game pages get the dark header in their own colours.
+- Video: any media item can take `video: 'assets/<Game>/clip.mp4'` next to its poster `src`. MP4 clips play like the GIFs (only while on screen, paused by the motion button, never with reduced motion) but are much sharper and smaller. Record new clips as MP4 when you can.
+- Share images: `assets/og/<game>.jpg` (1200×630, the game's logo over its art) are used when a page is linked in Discord, iMessage and similar apps. `assets/og/made-by-skows.jpg` covers Home, Games, About and Contact.
+- `404.html`: the not-found page GitHub Pages shows for missing URLs.
+- `about.html`, `contact.html`, `legal*.html`: hand-written pages using the same header, footer and base styles. Dungeon Slots’ privacy policy covers the one-time Google Play full-game purchase and the purchase verifier.
+- `portfolio*.html`, `product*.html`: redirects from the old portfolio, product and retired-project URLs. The checker confirms each redirect target exists.
+- `_archive/case-studies/`: the earlier case-study and product pages, kept for reference. `_archive/value/`: VALUE’s pages, held back while the game is on hold. Jekyll does not publish underscore folders, and the checker skips them.
+- `site.js`: motion previews with a pause control, and image enlargement.
+- `assets/`: game media. Each animated preview starts with a static WebP in `src` and a GIF in `data-motion-src`, with intrinsic `width`, `height` and descriptive `alt`. JavaScript animates only previews in view, pauses when the tab is hidden, and gives visitors a global pause button. Reduced-motion and data-saving preferences default to stills. Phone GIFs (Song of the Day, Cult of Coin) were recorded on a real phone with `adb screenrecord`, with ad banners cropped out; IdleReach from a local dev server with a staged hero; Dungeon Slots from a Windows build of a scratch copy of the Unity project.
+
+## Writing voice
+
+Write for players first: plain, warm and specific, with humor used sparingly. Describe what the game is and why it is fun to play before anything about how it was made. Keep design thinking off the game pages; the About page is the place for how Skows works. Mention AI-assisted programming only where honesty calls for it (the About page). Avoid student, junior or job-seeker framing, invented player feedback, and capture disclaimers in visible copy.
+
+## Publishing
+
+This repository hosts [madebyskows.com](https://madebyskows.com). `CNAME` and `app-ads.txt` remain unchanged. Preview and review locally before committing or pushing changes through the existing hosting workflow. Starting the preview does not publish the site.
+
+IdleReach links to `legal-idlereach-privacy.html`, `legal-idlereach-terms.html`, and `legal-idlereach-data-deletion.html`. Keep those paths stable and check all three on the public site after each release. The data deletion page directs players to the studio’s support address for manual requests.
