@@ -1,0 +1,24 @@
+/* IdleReach: a day at the creek. It gets dark as you go down, and every clip is the whole screen. The story comes first, then your hero, then everything else. */
+.reach-page { --face: #24402a; --low: #16301d; --ink: #f3f9dc; --frame: #2c2620; color: #14301f; background: #274e56; overflow: clip; }
+.creek { background: #b4d56c url(../art/reach-top.png) center top / 2560px 864px repeat-x; image-rendering: pixelated; padding: 30px 0 64px; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; align-items: start; margin: 34px 0 34px; } .intro h1 { margin-bottom: 14px; } .intro h1 img { max-width: 100%; height: auto; } .intro .status { margin: 0; } .intro .gos { margin-top: 16px; }
+.reach-page .shot video { background: #17120f; }
+.tale { display: grid; grid-template-columns: 1fr 1.1fr; gap: 0 70px; align-items: start; padding-top: 64px; } .tale blockquote { margin: 0; } .tale blockquote p { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; margin-top: 18px; } .tale blockquote .scene { display: block; margin: 8px 0 0; font-style: italic; } .tale blockquote img { width: 72px; height: 72px; } .tale b { display: block; font: 26px/1 Jersey, monospace; margin-bottom: 3px; }
+.beside { display: grid; grid-template-columns: 1fr 720px; gap: 0 48px; align-items: center; } .beside.flip { grid-template-columns: 720px 1fr; } .flip > :first-child { order: 2; } .dusk .beside { align-items: start; }
+.reach-page h2 { font-size: 50px; margin-bottom: 6px; } .say { max-width: 36em; margin-bottom: 26px; }
+.dusk { background: #b4d56c url(../art/reach-dusk.png) center bottom / 1280px 680px repeat-x; image-rendering: pixelated; padding: 40px 0 0; } .crowd { margin: 54px auto 0; position: relative; top: -26px; } .crowd.on-phone { width: auto; max-width: none; }
+.night { background: #274e56 url(../art/field-night.png) center 0 / 1280px 600px; image-rendering: pixelated; color: #fff; padding: 30px 0 96px; --face: #ffd873; --low: #d9a53d; --ink: #1c1206; } .night > .in + .in { margin-top: 104px; }
+.titles { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 60px; margin: 30px 0 0; } .titles dt { font: 36px/1 Jersey, monospace; color: #ffd873; } .titles dd { margin: 2px 0 0; }
+.homes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+/* the same height side by side: a computer, a tablet and a phone */
+.any p { max-width: 640px; } .screens { display: grid; grid-template-columns: 610fr 256fr 176fr; gap: 0 39px; align-items: center; margin-top: 34px; } .screens .phone { width: auto; margin: 0; } .slab { background: #1b1613; padding: 12px; border-radius: 20px; } .slab video { width: 100%; height: auto; border-radius: 9px; }
+.night .fine { padding-top: 110px; } .night .fine ul { justify-content: center; }
+.bush { bottom: -27px; z-index: 1; width: 284px; height: 300px; } .bush.l { left: 0; } .bush.r { right: 0; transform: scaleX(-1); }
+@media (max-width: 1180px) { .intro, .tale { gap: 0 36px; } .beside { grid-template-columns: 1fr 58%; gap: 0 32px; } .beside.flip { grid-template-columns: 58% 1fr; } .screens { gap: 0 26px; } }
+@media (max-width: 900px) {
+  .creek { padding: 16px 0 44px; } .intro { display: block; margin: 18px 0 26px; } .intro h1 { margin-bottom: 8px; } .intro h1 img { width: 396px; } .intro .status { margin-bottom: 4px; } .tale { display: block; padding-top: 44px; } .tale blockquote { margin-top: 20px; } .tale blockquote p { grid-template-columns: 60px 1fr; gap: 14px; } .tale blockquote img { width: 60px; height: 60px; } .beside, .beside.flip { display: block; } .homes { display: none; } .titles { grid-template-columns: 1fr; gap: 16px; } .titles dt { font-size: 32px; }
+  .reach-page h2 { font-size: 40px; } .dusk { padding: 26px 0 0; } .crowd { top: -18px; } .crowd.on-phone { margin: 30px auto 0; width: 372px; margin-left: calc(50% - 186px); } .night { padding-bottom: 120px; } .night > .in + .in { margin-top: 72px; }
+  .screens { grid-template-columns: 1.45fr 1fr; gap: 24px 20px; } .screens .shot { grid-column: 1 / 3; } .slab { padding: 9px; border-radius: 16px; } .night .fine { padding-top: 60px; } .bush { width: 142px; height: 150px; }
+}
+/* Between a phone and a computer (a tablet, or a narrow window) there's room for the computer clips, so only real phone widths get the phone ones. */
+@media (min-width: 601px) and (max-width: 900px) { .reach-page .shot.on-wide { display: block; } .reach-page .phone.on-phone { display: none; } .reach-page .homes.on-wide { display: grid; } .beside .shot { margin-top: 24px; } .titles { grid-template-columns: 1fr 1fr; gap: 20px 32px; } .screens .phone { border-width: 5px; border-radius: 20px; } .screens .phone video { border-radius: 15px; } .screens { grid-template-columns: 610fr 256fr 176fr; gap: 0 20px; } .screens .shot { grid-column: auto; } }

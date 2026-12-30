@@ -1,0 +1,10 @@
+/* News: one long list, newest first. The date runs down the left side. */
+.strip .under a { white-space: nowrap; }
+.stories article { display: grid; grid-template-columns: 200px 1fr; gap: 0 40px; padding: 54px 0; border-top: 4px solid #9fd3cc; scroll-margin-top: 10px; } .stories article:first-child { border: 0; padding-top: 0; } .stories article:last-child { padding-bottom: 0; }
+.stories article > * { grid-column: 2; } .stories article > .when { grid-column: 1; grid-row: 1 / span 2; font: 27px/1.15 Jersey, monospace; color: #0d6a6b; padding-top: 6px; }
+.stories img { width: 100%; height: auto; } .stories .shot { --frame: #2c2620; } .stories h2 { font-size: 44px; margin: 0 0 8px; } .stories p + p { margin-top: 10px; } .stories .gos { margin-top: 16px; } .stories article > div:last-child { max-width: 38em; }
+.stories .shot + div, .stories img + div { margin-top: 24px; }
+/* After the first one the picture sits beside the words */
+@media (min-width: 901px) { .stories article:not(:first-child):not(.plain) { grid-template-columns: 200px 1fr 400px; } .stories article:not(:first-child) > img { grid-column: 3; grid-row: 1; margin-top: 8px; } .stories article:not(:first-child) > div:last-child { grid-column: 2; grid-row: 1; margin-top: 0; } }
+@media (max-width: 1180px) and (min-width: 901px) { .stories article, .stories article:not(:first-child):not(.plain) { grid-template-columns: 140px 1fr; } .stories article:not(:first-child):not(.plain) { grid-template-columns: 140px 1fr 320px; } }
+@media (max-width: 900px) { .stories article { display: block; padding: 36px 0; } .stories article > .when { padding: 0 0 10px; font-size: 24px; } .stories h2 { font-size: 36px; } .stories .shot { margin: 0 -14px; } .stories .shot + div, .stories img + div { margin-top: 16px; } }
