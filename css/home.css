@@ -2,9 +2,8 @@
 /* The top: VALUE, running, in orbit */
 .value { background: #090c22 url(../art/space.png) center top no-repeat; overflow: clip; padding: 30px 0 150px; --face: #ffd777; --low: #d9a13f; --ink: #1c1206; --mark: #ffd777; }
 h1 { font-size: 66px; white-space: nowrap; } .top > img { width: 104px; height: 89.6px; }
-.lead { display: grid; grid-template-columns: minmax(0, 712px) 1fr; gap: 44px; align-items: center; margin: 40px 0 34px; }
+.lead { display: grid; grid-template-columns: minmax(0, 712px) 1fr; gap: var(--side); align-items: center; margin: var(--top) 0 var(--pic); } .lead h2, .soil h2 { margin: 0; }
 .lead img { width: 712px; max-width: 100%; height: auto; }
-.lead .gos { margin-top: 16px; }
 .wall { left: calc(50% - 1300px); bottom: 0; width: 2601px; height: 795px; max-width: none; }
 @media (min-width: 1260px) { .machine { margin: 0 -29px; } }
 .fire { z-index: 2; left: calc(50% - 1280px); bottom: 0; width: 2560px; height: 296px; max-width: none; pointer-events: none; }
@@ -12,15 +11,15 @@ h1 { font-size: 66px; white-space: nowrap; } .top > img { width: 104px; height: 
 /* Brave Isle: VALUE's fire burns right down to the water */
 .isle { background: #47aba9 url(../art/sea-wide.png) center top no-repeat; color: #04262b; padding: 640px 0 366px; overflow: clip; }
 .glow { left: calc(50% - 1280px); top: 0; width: 2560px; height: 80px; background: url(../art/fire-glow.png) center top / 1280px 80px repeat-x; }
-.land { left: calc(50% - 492px); top: 52px; max-width: none; } .isle-logo { width: 395px; height: auto; margin: 0 0 14px -8px; } .duck { left: calc(50% + 560px); top: 330px; width: 64px; }
-.isle .in { display: grid; grid-template-columns: 395px 1fr; gap: 0 48px; align-items: center; } .isle .shot { --frame: #1d5c66; } .isle { --face: #04262b; --low: #0b3d44; --ink: #fff; }
+.land { left: calc(50% - 492px); top: 52px; max-width: none; } .isle-logo { width: 395px; height: auto; } .duck { left: calc(50% + 560px); top: 330px; width: 64px; }
+.isle .in { display: grid; grid-template-columns: 395px 1fr; gap: 0 var(--side); align-items: center; } .isle .shot { --frame: #1d5c66; } .isle { --face: #04262b; --low: #0b3d44; --ink: #fff; }
 
 /* IdleReach: the far shore, with a hero left fishing and the camp on the bank */
 .shore { margin-top: -336px; height: 412px; background: url(../art/shore.png) center top / 2560px 412px repeat-x; image-rendering: pixelated; z-index: 1; }
 .angler { left: calc(50% - 30px); top: 128px; width: 320px; height: 256px; }
 .reach { background: #b4d56c url(../art/field.png) center bottom / 640px 300px repeat-x; image-rendering: pixelated; color: #1c3120; padding: 0 0 204px; z-index: 2; --face: #24402a; --low: #16301d; --ink: #f3f9dc; }
-.reach .in { display: grid; grid-template-columns: 384px 1fr; gap: 0 48px; align-items: center; } .reach .text p + p { margin-top: 8px; } .reach .gos { margin-top: 16px; }
-.reach-mark { width: 396px; height: 67.5px; max-width: none; margin-bottom: 14px; }
+.reach .in { display: grid; grid-template-columns: 384px 1fr; gap: 0 var(--side); align-items: center; }
+.reach-mark { width: 396px; height: 67.5px; max-width: none; }
 .reach .shot { --frame: #2c2620; }
 .bush { bottom: -14px; z-index: 1; width: 284px; height: 300px; } .bush.l { left: 0; } .bush.r { right: 0; transform: scaleX(-1); }
 /* The line of people from the story never ends: the strip is there twice, and it slides along by exactly one strip. */
@@ -29,7 +28,7 @@ h1 { font-size: 66px; white-space: nowrap; } .top > img { width: 104px; height: 
 
 /* Fortune's Crown: under the grass */
 .soil { margin-top: -36px; z-index: 3; background: url(../art/soil-wide.png) center top / 3440px 280px repeat-x, linear-gradient(transparent 40px, #1e1420 40px); image-rendering: pixelated; padding: 142px 24px 50px; --mark: #ffcf6b; --face: #ffcf6b; --low: #d99a2b; --ink: #2b1022; }
-.soil .in { width: min(1120px, 100%); margin: auto; display: grid; grid-template-columns: 420px 1fr; gap: 64px; align-items: center; }
+.soil .in { width: min(1120px, 100%); margin: auto; display: grid; grid-template-columns: 420px 1fr; gap: var(--side); align-items: center; }
 .soil .crown { width: 420px; height: auto; }
 .rooms { height: 504px; background: #160f1a url(../art/rooms.png) center top / 3480px 504px no-repeat; image-rendering: pixelated; overflow: clip; }
 .reel { left: calc(50% - 480px); top: 36px; width: 960px; } .reel video { width: 100%; height: auto; }
@@ -44,52 +43,52 @@ h1 { font-size: 66px; white-space: nowrap; } .top > img { width: 104px; height: 
 @keyframes hover { from { transform: translateY(18px); } } /* once up and down every four seconds, the same as in the game */
 .plus { position: absolute; z-index: 2; font: 52px/1 Jersey, monospace; color: #fff; text-shadow: 3px 3px #2b1022; pointer-events: none; animation: plus .8s ease-out forwards; } @keyframes plus { to { transform: translateY(-90px); opacity: 0; } }
 .count { left: calc(50% - 200px); width: 400px; top: 634px; text-align: center; font-size: 34px; color: #ffe39a; }
-.cult .left { left: calc(50% - 560px); top: 340px; width: 330px; } .cult .right { left: calc(50% + 226px); top: 340px; width: 334px; } .cult .right .gos { margin-top: 12px; }
+.cult .left { left: calc(50% - 560px); top: 340px; width: 330px; } .cult .right { left: calc(50% + 226px); top: 340px; width: 334px; }
 .crowd { left: 50%; bottom: 0; width: 2580px; height: 336px; max-width: none; margin-left: -1290px; pointer-events: none; }
 
 /* Out the bottom of the world, and it's morning. The sun is the Song of the Day logo. */
 .dawn { height: 780px; background: #04262b url(../art/dawn-wide.png) center top no-repeat; overflow: clip; --face: #04262b; --low: #0b3d44; --ink: #fff; }
 .rays { max-width: none; } .dawn .rays { left: calc(50% - 152px); top: 358px; width: 304px; height: 252px; } .dawn .water { left: calc(50% - 104px); top: 610px; width: 240px; height: 112px; max-width: none; }
 .sun { left: calc(50% - 90px); top: 430px; width: 220px; height: 180px; } .dawn .text { left: calc(50% - 560px); top: 186px; width: 400px; }
-.dawn h2 { font: 800 46px/1 "Alegreya Sans", sans-serif; letter-spacing: -.01em; margin-bottom: 10px; } .dawn .status { font-size: 30px; }
+.dawn h2 { font: 800 46px/1 "Alegreya Sans", sans-serif; letter-spacing: -.01em; } .dawn .status { font-size: 30px; }
 .dawn .phone { left: calc(50% + 316px); top: 146px; width: 244px; }
 
 /* News: the newest one big, the older ones beside it */
-.news { background: #04262b; padding: 30px 0 96px; } .news h2 { font-size: 50px; margin-bottom: 20px; } .stories { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 56px; align-items: start; }
-.news img { width: 100%; height: auto; } .news h3 { font-size: 40px; margin: 4px 0 8px; } .when { font-size: 18px; color: #9fdcd5; } .lead-story .when { margin-top: 16px; }
-.older { list-style: none; padding: 0; display: grid; gap: 26px; margin-bottom: 30px; } .older a { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: center; text-decoration: none; } .older b { display: block; font: 32px/1.05 Jersey, monospace; margin: 2px 0 0; } .older a:hover b, .older a:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .older img { aspect-ratio: 16/9; object-fit: contain; }
+.news { background: #04262b; padding: 30px 0 var(--part); } .news h2 { font-size: 50px; margin-bottom: var(--pic); } .stories { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 var(--side); align-items: start; }
+.news img { width: 100%; height: auto; } .news h3 { font-size: 40px; margin-top: 4px; } .when { font-size: 18px; color: #9fdcd5; } .lead-story .when { margin-top: var(--pic); }
+.older { list-style: none; padding: 0; display: grid; gap: var(--pic); margin-bottom: var(--pic); } .older a { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: center; text-decoration: none; } .older b { display: block; font: 32px/1.05 Jersey, monospace; margin: 2px 0 0; } .older a:hover b, .older a:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .older img { aspect-ratio: 16/9; object-fit: contain; }
 
 /* Games that aren't shown yet: the same scenes, without a screen in them */
 .value.quiet { padding-bottom: 330px; } .value.quiet .lead { margin-top: 90px; }
 .isle.quiet { padding-bottom: 330px; } .isle.quiet .in > div + div { max-width: 480px; } .hall { left: calc(50% - 480px); top: 36px; width: 960px; height: 432px; background: url(../art/floor-gate.png) center bottom / 2160px 672px no-repeat; box-shadow: inset 0 0 0 200px rgb(22 15 26 / .35); } .rooms.quiet .goblin { left: calc(50% - 400px); } .rooms.quiet .cultist { left: calc(50% + 140px); }
 @media (max-width: 1290px) { .bush { width: 142px; height: 150px; } .reach { padding-bottom: 180px; } }
 @media (max-width: 1180px) {
-  .lead { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 30px; }
-  .cult .left, .dawn .text { left: 36px; } .reach .in { grid-template-columns: 340px 1fr; gap: 0 32px; } .reach-mark { width: 340px; height: auto; }
+  .lead { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
+  .cult .left, .dawn .text { left: 36px; } .reach .in { grid-template-columns: 340px 1fr; } .reach-mark { width: 340px; height: auto; }
   .cult .left, .cult .right { width: calc(50% - 200px); } .cult .right { left: auto; right: 36px; }
-  .isle .in { grid-template-columns: 1fr 1.7fr; gap: 0 32px; } .isle-logo { width: 100%; margin-left: 0; } .older a { grid-template-columns: 170px 1fr; gap: 16px; } .stories { gap: 0 36px; } .angler { left: calc(50% + 40px); }
+  .isle .in { grid-template-columns: 1fr 1.7fr; } .isle-logo { width: 100%; } .older a { grid-template-columns: 170px 1fr; gap: 16px; } .angler { left: calc(50% + 40px); }
   .dawn .phone { left: auto; right: 40px; } .dawn .text { width: 330px; }
 }
 @media (max-width: 900px) {
   .value { padding: 16px 0 112px; }
   .top > img { width: 65px; height: 56px; } h1 { font-size: 39px; }
-  .lead { grid-template-columns: 1fr; gap: 16px; margin: 22px 0 24px; } .lead img { width: 534px; }
+  .lead { grid-template-columns: 1fr; gap: var(--logo); } .lead img { width: 534px; }
   .machine { margin: 0 -14px; } .wall { width: 1734px; height: 530px; left: calc(50% - 900px); bottom: -140px; } .fire { width: 1920px; height: 222px; left: calc(50% - 960px); }
   .isle { background-image: url(../art/sea-phone.png); padding: 496px 0 296px; } .glow { height: 60px; background-size: 960px 60px; }
   .land { left: calc(50% - 204px); top: 22px; width: 406px; margin: 0; } .isle-logo { width: 316px; } .duck { left: calc(50% + 122px); top: 448px; }
-  .isle .in { display: block; } .isle .shot { margin: 22px -14px 0; }
+  .isle .in { display: block; } .isle .shot { margin: var(--pic) -14px 0; }
   .shore { margin-top: -270px; } .bush { width: 142px; height: 150px; } .angler { left: calc(50% - 170px); }
-  .reach { padding: 0 0 150px; } .reach .in { display: block; } .reach .text { margin-top: -52px; } .reach-mark { width: min(352px, 100%); height: auto; margin-bottom: 14px; }
-  .reach .phone { width: min(270px, 80%); margin-top: 26px; } .walk img { width: 2760px; height: 88px; }
-  .soil { padding: 120px 22px 32px; } .soil .in { grid-template-columns: 1fr; gap: 22px; } .soil .crown { width: 348px; max-width: 100%; }
+  .reach { padding: 0 0 150px; } .reach .in { display: block; } .reach .text { margin-top: -52px; } .reach-mark { width: min(352px, 100%); height: auto; }
+  .reach .phone { width: min(270px, 80%); margin-top: var(--pic); } .walk img { width: 2760px; height: 88px; }
+  .soil { padding: 120px 22px 32px; } .soil .in { grid-template-columns: 1fr; gap: var(--logo); } .soil .crown { width: 348px; max-width: 100%; }
   .rooms { height: auto; padding: 14px 0; background-size: 1392px 202px; background-repeat: repeat; } .reel { position: static; width: 100%; } .goblin, .cultist { display: none; }
   .cult { height: 1060px; } .lockup { width: 236px; left: calc(50% - 118px); top: 44px; } .cult .left, .cult .right { left: 22px; right: 22px; width: auto; } .cult .left { top: 166px; } .cult .right { top: 634px; }
   .coin { left: calc(50% - 96px); top: 304px; width: 192px; } .coin img { width: 192px; height: 224px; } .count { left: 0; right: 0; width: auto; top: 562px; font-size: 30px; }
   .crowd { width: 1720px; height: 224px; margin-left: -860px; }
   .dawn { height: 1010px; background-image: url(../art/dawn-phone.png); } .dawn .rays { left: calc(50% - 176px); top: 712px; width: 168px; height: 138px; margin: 0; } .dawn .water { left: calc(50% - 152px); top: 850px; width: 138px; height: 108px; margin: 0; } .sun { left: calc(50% - 140px); top: 760px; width: 120px; height: 90px; } .dawn .text { left: 22px; right: 22px; width: auto; top: 158px; } .dawn .phone { left: calc(50% - 4px); right: auto; top: 530px; width: 188px; border-width: 6px; border-radius: 28px; } .dawn .phone video { border-radius: 22px; }
-  .news { padding: 10px 0 60px; } .news h2 { font-size: 40px; } .stories { display: block; } .news h3 { font-size: 34px; } .older { margin-top: 36px; gap: 24px; } .older a { grid-template-columns: 128px 1fr; gap: 14px; align-items: start; } .older b { font-size: 26px; }
+  .news { padding-top: 10px; } .news h2 { font-size: 40px; } .stories { display: block; } .news h3 { font-size: 34px; } .older { margin-top: var(--row); } .older a { grid-template-columns: 128px 1fr; gap: 14px; align-items: start; } .older b { font-size: 26px; }
 }
 @media (max-width: 900px) { .value.quiet { padding-bottom: 230px; } .value.quiet .lead { margin-top: 40px; } .isle.quiet { padding-bottom: 280px; } .rooms.quiet { display: none; } }
 @media (max-width: 380px) { .cult { height: 1090px; } .dawn .go { font-size: 24px; padding-left: 14px; padding-right: 14px; } }
-@media (min-width: 601px) and (max-width: 900px) { .reach .shot.on-wide { display: block; margin-top: 26px; } .reach .phone.on-phone { display: none; } }
+@media (min-width: 601px) and (max-width: 900px) { .reach .shot.on-wide { display: block; margin-top: var(--pic); } .reach .phone.on-phone { display: none; } }
 @media (max-width: 355px) { .cult { height: 1150px; } .dawn .text { top: 138px; } .dawn .phone { top: 588px; width: 156px; left: calc(50% - 2px); } }

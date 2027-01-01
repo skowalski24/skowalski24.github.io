@@ -2,16 +2,16 @@
 .tease { position: relative; overflow: clip; text-align: center; padding-top: 30px; } .tease .top { text-align: left; } .tease h1 img { margin: auto; max-width: 100%; height: auto; } .tease .in > p:last-child { max-width: 30em; margin: auto; }
 .under { --mark: inherit; }
 
-.tease.is-value { min-height: 780px; background: #090c22 url(../art/space.png) center top no-repeat; --mark: #ffd777; } .is-value h1 { margin: 96px 0 34px; }
+.tease.is-value { min-height: 780px; background: #090c22 url(../art/space.png) center top no-repeat; --mark: #ffd777; } .is-value h1 { margin-top: 96px; }
 .is-value .fire { left: calc(50% - 1280px); bottom: 0; width: 2560px; height: 296px; max-width: none; pointer-events: none; }
 .under.is-value { background: #090c22; }
 
-.tease.is-isle { height: 1270px; background: #167086 url(../art/isle-day-wide.png) center 210px no-repeat; --mark: #04262b; } .is-isle h1 { margin: 4px 0; } .is-isle h1 img { width: 593px; } .tease.is-isle .in > p { color: #04262b; }
+.tease.is-isle { height: 1270px; background: #167086 url(../art/isle-day-wide.png) center 210px no-repeat; --mark: #04262b; } .is-isle h1 { margin-top: 4px; } .is-isle h1 img { width: 593px; } .tease.is-isle .in > p { color: #04262b; }
 .is-isle .land { left: calc(50% - 492px); top: 494px; max-width: none; } .is-isle .duck { left: calc(50% - 560px); bottom: 90px; } .under.is-isle { background: #47aba9; color: #04262b; }
 
-.tease.is-crown { background: #1e1420 url(../art/bricks.png) center top / 840px 480px; image-rendering: pixelated; padding: 0 0 60px; --mark: #ffcf6b; } .lintel { padding: 26px 0 24px; } .gate { min-height: 672px; display: grid; align-items: center; background: url(../art/floor-gate.png) center top / 2160px 672px no-repeat; } .gate h1 { margin-bottom: 26px; } .tease .gate p { text-shadow: 0 2px #0d070f; } .under.is-crown { background: #1e1420; }
+.tease.is-crown { background: #1e1420 url(../art/bricks.png) center top / 840px 480px; image-rendering: pixelated; padding: 0 0 60px; --mark: #ffcf6b; } .lintel { padding: 26px 0 24px; } .gate { min-height: 672px; display: grid; align-items: center; background: url(../art/floor-gate.png) center top / 2160px 672px no-repeat; } .tease .gate p { text-shadow: 0 2px #0d070f; } .under.is-crown { background: #1e1420; }
 
 @media (max-width: 900px) {
-  .tease { padding-top: 16px; } .tease.is-value { min-height: 620px; } .is-value h1 { margin: 84px 0 24px; } .is-value .fire { width: 1920px; height: 222px; left: calc(50% - 960px); }
+  .tease { padding-top: 16px; } .tease.is-value { min-height: 620px; } .is-value h1 { margin-top: 84px; } .is-value .fire { width: 1920px; height: 222px; left: calc(50% - 960px); }
   .tease.is-isle { height: 1060px; background-image: url(../art/isle-day-phone.png); background-position: center -90px; } .is-isle .land { left: calc(50% - 204px); top: 440px; width: 406px; height: auto; margin: 0; } .is-isle .duck { left: calc(50% + 86px); bottom: 48px; } .is-isle h1 { margin-top: 14px; } .is-isle h1 img { width: 330px; } .tease.is-crown { padding: 0 0 30px; } .lintel { padding: 16px 0; } .gate { min-height: 560px; } .gate h1 img { width: 420px; }
 }

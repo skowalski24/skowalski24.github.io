@@ -1,12 +1,31 @@
 /* Made by Skows. Shared by every page; each page's own scene is in css/<page>.css. */
 @font-face { font-family: Jersey; src: url(../fonts/Jersey15.ttf); font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
+/* Every space on the site comes from this list, so the same two things are always the same distance apart. Only a scene that has to line up with its art sets its own. */
+:root {
+  --top: 44px;   /* the menu to the first thing on the page */
+  --logo: 22px;  /* a game's logo to the words under it */
+  --head: 10px;  /* a heading to its words */
+  --para: 14px;  /* one paragraph to the next */
+  --act: 22px;   /* words to the buttons under them */
+  --pic: 28px;   /* words to a picture above or below them, and one picture to the next */
+  --side: 48px;  /* words to a picture beside them */
+  --cols: 64px;  /* two columns of words */
+  --next: 40px;  /* the end of one heading's words to another heading in the same column */
+  --row: 48px;   /* each side of a line between two things in a list */
+  --open: 64px;  /* the top of a new color to what's in it, and the parts of a press kit */
+  --part: 96px;  /* one part of a page to the next, and the last one to the footer */
+}
+@media (max-width: 1180px) { :root { --side: 32px; --cols: 40px; } }
+@media (max-width: 900px) { :root { --top: 26px; --logo: 16px; --head: 8px; --para: 12px; --act: 18px; --pic: 22px; --next: 32px; --row: 36px; --open: 40px; --part: 60px; } }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font: 500 22px/1.42 "Alegreya Sans", Candara, sans-serif; color: #fff; background: var(--page); overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; } body > * { flex: none; } body > footer { flex: 1 0 auto; }
 img, video { display: block; height: auto; }
 p, li, dd { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 h1, h2, h3, .px-type { font-family: Jersey, monospace; font-weight: 400; line-height: 1; letter-spacing: .01em; }
+h1, h2, h3 { margin-bottom: var(--head); } h1:has(> img), h2:has(.logo > img) { margin-bottom: var(--logo); } .top h1 { margin: 0; }
+p + p { margin-top: var(--para); } .status + p, .when + p { margin-top: 0; }
 button, input, select, textarea { font: inherit; }
 .px { image-rendering: pixelated; }
 .at { position: absolute; }
@@ -32,17 +51,17 @@ nav.menu a:hover, nav.menu a[aria-current], .home:hover { text-decoration: under
 /* The second button beside it: the same shape, only drawn as an outline in whatever color the words around it are. */
 .go.alt { color: inherit; background: none; box-shadow: inset 0 0 0 4px currentColor; } .go.alt:hover, .go.alt:focus-visible { background: rgb(from currentColor r g b / .2); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; } .go.alt:active { padding: 13px 20px 14px; }
 /* A game's name on the home page goes to its own page, and lifts a little when you point at it, like the ones in the footer. */
-.logo { display: inline-block; max-width: 100%; text-decoration: none; transition: transform .12s steps(2); } .logo:hover, .logo:focus-visible { transform: translateY(-6px); }
-.gos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; } .gos .badge img { height: 54px; width: auto; }
+.logo { display: inline-block; vertical-align: top; max-width: 100%; text-decoration: none; transition: transform .12s steps(2); } .logo:hover, .logo:focus-visible { transform: translateY(-6px); }
+.gos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--act); } .gos .badge img { height: 54px; width: auto; }
 /* Our accounts: each company's own icon, then the name. No boxes around them. */
-.socs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin: 18px 0; } .socs + h2 { margin-top: 34px; }
+.socs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin: var(--act) 0; } .socs + h2 { margin-top: var(--next); }
 .soc { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font: 30px/1 Jersey, monospace; text-decoration: none; color: inherit; } .soc img { width: auto; height: 42px; } .soc img[src*=youtube] { height: 31px; }
 .soc:hover span, .soc:focus-visible span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.note { font-size: 19px; margin-top: 14px; }
-.more { display: inline-block; margin-top: 16px; font-weight: 700; }
+.note { font-size: 19px; margin-top: var(--para); }
+.more { display: inline-block; margin-top: var(--act); font-weight: 700; }
 
 /* What's out and what isn't. Same words, same place, on every game. */
-.status { font: 36px/1.1 Jersey, monospace; margin-bottom: 8px; color: var(--mark, inherit); }
+.status { font: 36px/1.1 Jersey, monospace; margin-bottom: var(--head); color: var(--mark, inherit); }
 
 /* A screen from a game, whole, in a frame with stepped corners. The steps are cut out of the frame only, never out of the picture. --s is one step. */
 .shot { --s: 4px; padding: calc(3 * var(--s)); background: var(--frame, #4d7488); clip-path: polygon(0 0, calc(100% - 3 * var(--s)) 0, calc(100% - 3 * var(--s)) var(--s), calc(100% - 2 * var(--s)) var(--s), calc(100% - 2 * var(--s)) calc(2 * var(--s)), calc(100% - var(--s)) calc(2 * var(--s)), calc(100% - var(--s)) calc(3 * var(--s)), 100% calc(3 * var(--s)), 100% 100%, calc(3 * var(--s)) 100%, calc(3 * var(--s)) calc(100% - var(--s)), calc(2 * var(--s)) calc(100% - var(--s)), calc(2 * var(--s)) calc(100% - 2 * var(--s)), var(--s) calc(100% - 2 * var(--s)), var(--s) calc(100% - 3 * var(--s)), 0 calc(100% - 3 * var(--s))); }
@@ -52,15 +71,15 @@ nav.menu a:hover, nav.menu a[aria-current], .home:hover { text-decoration: under
 
 /* The same thing filmed on a computer and on a phone. Each reader gets the one they can read. */
 @media (min-width: 901px) { .on-phone { display: none; } }
-.on-phone { width: min(300px, 82%); margin: 22px auto 0; }
+.on-phone { width: min(300px, 82%); margin: var(--pic) auto 0; }
 
 /* The last line of a game's page: help and policies */
 .fine { padding: 26px 0 30px; font-size: 19px; } .fine ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
 
 /* Pages you read: the night sky with the name on it, then a plain page */
 .strip { background: #090c22 url(../art/space.png) center top no-repeat; padding: 30px 0 44px; }
-.strip h1 { font-size: 78px; margin-top: 44px; } .strip .under { font-size: 24px; max-width: 34em; margin-top: 10px; }
-.air { background: #d3efea; color: #04262b; padding: 62px 0 84px; --face: #04262b; --low: #0f4a52; --ink: #fff; }
+.strip h1 { font-size: 78px; margin-top: var(--top); } .strip .under { font-size: 24px; max-width: 34em; }
+.air { background: #d3efea; color: #04262b; padding: var(--open) 0 var(--part); --face: #04262b; --low: #0f4a52; --ink: #fff; }
 .air h2 { font-size: 44px; } .air h3 { font-size: 32px; }
 
 /* The footer. The games and the app get a strip of their own, with somebody from each one. Under it: the studio and where to follow it, then the small print, which is meant to be quiet. */
@@ -80,13 +99,13 @@ footer .small { display: flex; flex-wrap: wrap; align-items: baseline; justify-c
 @media (max-width: 900px) {
   .gos { gap: 10px; } .gos .badge img { height: 47px; }
   .socs { gap: 8px 22px; } .soc { gap: 9px; font-size: 26px; } .soc img { height: 36px; } .soc img[src*=youtube] { height: 27px; }
-  body { font-size: 20px; } .status { font-size: 31px; margin-bottom: 6px; }
+  body { font-size: 20px; } .status { font-size: 31px; }
   .in { width: calc(100% - 44px); }
   .top { flex-wrap: wrap; gap: 6px 14px; } .home { font-size: 34px; gap: 12px; }
   nav.menu { width: 100%; margin: 4px 0 0; gap: 26px; font-size: 25px; }
   .shot { --s: 2px; } .on-wide { display: none; }
-  .strip { padding: 16px 0 32px; } .strip h1 { font-size: 54px; margin-top: 26px; } .strip .under { font-size: 21px; }
-  .air { padding: 40px 0 56px; } .air h2 { font-size: 38px; }
+  .strip { padding: 16px 0 32px; } .strip h1 { font-size: 54px; } .strip .under { font-size: 21px; }
+  .air h2 { font-size: 38px; }
   footer { padding: 0 0 28px; } .lineup { padding: 30px 0 26px; } .lineup ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 0; } .lineup b { font-size: 23px; letter-spacing: -.2px; padding: 0 6px; } .lineup small { font-size: 16px; }
   footer .sign { margin-top: 30px; gap: 18px; } .mark { font-size: 38px; gap: 14px; } .mark img { width: 78px; } footer .socs { gap: 8px 14px; } footer .soc { font-size: 22px; gap: 6px; } footer .soc img { height: 27px; } footer .soc img[src*=youtube] { height: 20px; } footer .small { margin-top: 28px; gap: 8px 24px; font-size: 17px; } footer .small ul { gap: 0 13px; } footer .small .marks { font-size: 12px; margin-top: 0; }
   .fine a, footer ul a { display: inline-block; padding: 5px 0; }

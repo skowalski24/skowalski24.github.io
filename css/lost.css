@@ -1,4 +1,4 @@
-.lost { background: #090c22 url(../art/stars.png) center top; padding: 30px 0 110px; text-align: center; min-height: 760px; --face: #ffd777; --low: #d9a13f; --ink: #1c1206; overflow: clip; } .lost .top { text-align: left; }
+.lost { background: #090c22 url(../art/stars.png) center top; padding: 30px 0 var(--part); text-align: center; min-height: 760px; --face: #ffd777; --low: #d9a13f; --ink: #1c1206; overflow: clip; } .lost .top { text-align: left; }
 .lost > img { margin: 70px auto 46px; animation: off 14s ease-in-out infinite alternate; } @keyframes off { from { transform: translate(-60px, 10px) rotate(-7deg); } to { transform: translate(60px, -14px) rotate(8deg); } }
-.lost h1 { font-size: 60px; margin-bottom: 8px; } .lost .gos { justify-content: center; } .lost > p { padding: 0 22px; }
-@media (max-width: 900px) { .lost { padding: 16px 0 70px; } .lost > img { width: 260px; height: 224px; margin: 50px auto 36px; } .lost h1 { font-size: 40px; padding: 0 22px; } }
+.lost h1 { font-size: 60px; } .lost .gos { justify-content: center; } .lost > p { padding: 0 22px; }
+@media (max-width: 900px) { .lost { padding-top: 16px; } .lost > img { width: 260px; height: 224px; margin: 50px auto 36px; } .lost h1 { font-size: 40px; padding: 0 22px; } }

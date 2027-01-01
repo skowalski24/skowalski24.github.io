@@ -1,8 +1,9 @@
 /* A letter to the studio */
-.letter .in { display: grid; grid-template-columns: minmax(0, 640px) 1fr; gap: 72px; } .letter form p { margin-bottom: 20px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.letter .in { display: grid; grid-template-columns: minmax(0, 640px) 1fr; gap: var(--cols); } .letter form p { margin-bottom: var(--act); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--act); } .letter form p + p { margin-top: 0; }
 label { display: block; font: 27px/1.1 Jersey, monospace; margin-bottom: 6px; } input:not([type=hidden]), select, textarea { width: 100%; color: #04262b; background: #fff; border: 4px solid #04262b; border-radius: 0; padding: 10px 12px; min-height: 54px; } textarea { resize: vertical; display: block; } select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v4h4v4h4V4h4V0h4v4h-4v4h-4v4H8V8H4V4H0z' fill='%2304262b'/%3E%3C/svg%3E") right 16px center no-repeat; padding-right: 48px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 4px solid #1ba3a3; outline-offset: 0; }
-.aside h2 { font-size: 36px; margin-bottom: 4px; } .aside p + h2 { margin-top: 32px; }
+.aside h2 { font-size: 36px; } .aside p + h2 { margin-top: var(--next); }
 @media (min-width: 901px) { .aside .socs { gap: 8px 24px; } }
-@media (max-width: 900px) { .letter .in { display: block; } .two { display: block; } .aside { margin-top: 48px; } .letter .go { width: 100%; } }
-.aside .socs { gap: 10px 18px; } .aside .soc { font-size: 25px; gap: 9px; } .aside .soc img { height: 34px; } .aside .soc img[src*=youtube] { height: 25px; }
+@media (max-width: 900px) { .letter .in { display: block; } .two { display: block; } .aside { margin-top: var(--part); } .letter .go { width: 100%; } }
+/* The names are 48px tall so they're easy to tap, which leaves 7px of nothing above and below each one */
+.aside .socs { gap: 10px 18px; margin: calc(var(--act) - 7px) 0; } .aside .socs + h2 { margin-top: calc(var(--next) - 7px); } .aside .soc { font-size: 25px; gap: 9px; } .aside .soc img { height: 34px; } .aside .soc img[src*=youtube] { height: 25px; }

@@ -1,25 +1,25 @@
 /* Song of the Day: the app's logo is a sunrise, so the page is one day. It opens in the morning and ends on the same sea at night. */
 .song-page { position: relative; background: #04262b url(../art/morning-wide.png) center top no-repeat; overflow: clip; padding-top: 30px; --face: #04262b; --low: #0b3d44; --ink: #fff; --mark: #fff; }
-.song-page h1 { font: 800 60px/1 "Alegreya Sans", sans-serif; letter-spacing: -.015em; margin-bottom: 12px; white-space: nowrap; }
-.song-page h2 { font: 800 44px/1.02 "Alegreya Sans", sans-serif; letter-spacing: -.012em; margin-bottom: 12px; text-wrap: balance; } .song-page h3 { font: 800 28px/1.1 "Alegreya Sans", sans-serif; margin-bottom: 6px; }
+.song-page h1 { font: 800 60px/1 "Alegreya Sans", sans-serif; letter-spacing: -.015em; white-space: nowrap; }
+.song-page h2 { font: 800 44px/1.02 "Alegreya Sans", sans-serif; letter-spacing: -.012em; text-wrap: balance; } .song-page h3 { font: 800 28px/1.1 "Alegreya Sans", sans-serif; }
 .song-page .status { font-size: 30px; } .song-page .phone video, .song-page .phone img { width: 100%; height: auto; }
 .rays { left: calc(50% - 228px); top: 456px; width: 320px; height: 264px; max-width: none; } .water { left: calc(50% - 178px); top: 720px; width: 256px; height: 88px; max-width: none; }
-.sunup { height: 1010px; } .sunup .text { position: absolute; left: 0; top: 112px; width: 460px; } .sunup .text p + p { margin-top: 10px; } .sunup .status + p { margin-top: 0; }
-.sunup .phone { position: absolute; right: 0; top: 118px; width: 372px; } .today { position: absolute; left: 0; top: 818px; width: 610px; }
-.months { display: grid; grid-template-columns: 372px 1fr; grid-template-rows: auto 1fr; gap: 0 90px; padding-top: 120px; } .months .phone { grid-row: 1 / 3; } .months .say { padding-top: 20px; max-width: 520px; } .months figure { margin: 0; align-self: end; display: grid; grid-template-columns: 282px 1fr; gap: 36px; align-items: end; } .months figure img { width: 100%; height: auto; } .months figcaption { max-width: 250px; }
-.pair { display: grid; grid-template-columns: 460px 460px; justify-content: space-between; padding-top: 130px; } .pair .phone { width: 372px; margin: 28px 0 0; } .pair .over { display: flex; flex-direction: column; padding-top: 110px; } .pair .over .phone { order: -1; margin: 0 0 30px; }
-.tonight { background: url(../art/song-night.png) center bottom no-repeat; padding: 130px 0 0; margin-top: 40px; } .tonight > .in:first-child { display: grid; grid-template-columns: 1fr 372px; gap: 0 90px; align-items: center; } .tonight .phone { order: 2; } .tonight .say { max-width: 560px; } .tonight .gos { margin-top: 26px; } .tonight .socs { margin: 24px 0 20px; }
+.sunup { height: 937px; } .sunup .text { position: absolute; left: 0; top: 100px; width: 460px; }
+.sunup .phone { position: absolute; right: 0; top: 100px; width: 372px; } .today { position: absolute; left: 0; top: 818px; width: 610px; }
+.months { display: grid; grid-template-columns: 372px 1fr; grid-template-rows: auto 1fr; gap: 0 var(--side); padding-top: var(--part); } .months .phone { grid-row: 1 / 3; } .months .say { padding-top: 20px; max-width: 600px; } .months figure { margin: 0; align-self: end; display: grid; grid-template-columns: 282px 1fr; gap: var(--side); align-items: center; } .months figure img { width: 100%; height: auto; } .months figcaption { max-width: 250px; }
+.pair { display: grid; grid-template-columns: 460px 460px; justify-content: space-between; padding-top: var(--part); } .pair .phone { width: 372px; margin: var(--pic) 0 0; } .pair .over { display: flex; flex-direction: column; padding-top: 110px; } .pair .over .phone { order: -1; margin: 0 0 var(--pic); }
+.tonight { background: url(../art/song-night.png) center bottom no-repeat; padding: var(--part) 0 0; } .tonight > .in:first-child { display: grid; grid-template-columns: 1fr 372px; gap: 0 var(--side); align-items: center; } .tonight .phone { order: 2; } .tonight .say { max-width: 560px; }
 .tonight .fine { padding: 70px 0 34px; }
 @media (max-width: 1180px) {
-  .sunup .phone { width: 320px; } .sunup .text { width: 420px; top: 92px; } .sunup h1 { font-size: 52px; } .today { width: calc(100% - 370px); }
-  .months { grid-template-columns: 320px 1fr; gap: 0 50px; } .months figure { grid-template-columns: 210px 1fr; gap: 24px; } .song-page h2 { font-size: 38px; }
-  .pair { grid-template-columns: 1fr 1fr; gap: 0 50px; } .pair .phone { width: 320px; } .tonight > .in:first-child { grid-template-columns: 1fr 320px; gap: 0 56px; }
+  .sunup .phone { width: 320px; } .sunup .text { width: 420px; } .sunup h1 { font-size: 52px; } .today { width: calc(100% - 370px); }
+  .months { grid-template-columns: 320px 1fr; } .months figure { grid-template-columns: 210px 1fr; } .song-page h2 { font-size: 38px; }
+  .pair { grid-template-columns: 1fr 1fr; gap: 0 var(--cols); } .pair .phone { width: 320px; } .tonight > .in:first-child { grid-template-columns: 1fr 320px; }
 }
 @media (max-width: 900px) {
-  .song-page { background-image: url(../art/morning-phone.png); background-position: center -30px; padding-top: 16px; } .song-page h1 { font-size: 46px; } .song-page .status { font-size: 27px; } .song-page h2 { font-size: 36px; } .song-page h3 { font-size: 26px; } .song-page .phone { width: min(290px, 84%); margin: 26px auto 0; }
+  .song-page { background-image: url(../art/morning-phone.png); background-position: center -30px; padding-top: 16px; } .song-page h1 { font-size: 46px; } .song-page .status { font-size: 27px; } .song-page h2 { font-size: 36px; } .song-page h3 { font-size: 26px; } .song-page .phone { width: min(290px, 84%); margin: var(--pic) auto 0; }
   .rays { left: calc(50% - 138px); top: 602px; width: 276px; height: 228px; margin: 0; } .water { left: calc(50% - 92px); top: 830px; width: 216px; height: 150px; margin: 0; }
-  .sunup { height: auto; display: flex; flex-direction: column; } .sunup .text, .sunup .phone, .today { position: static; width: auto; } .sunup .text { margin-top: 26px; } .today { margin-top: 502px; order: 2; } .sunup .phone { order: 3; width: min(290px, 84%); }
-  .months, .pair, .tonight > .in:first-child { display: flex; flex-direction: column; align-items: stretch; padding-top: 76px; } .months .say { order: -1; padding: 0; } .months figure { display: flex; align-items: center; gap: 20px; margin-top: 40px; } .months figure img { width: 46%; } .months figcaption { max-width: none; }
-  .pair .over { padding-top: 76px; display: block; } .pair .phone, .pair .over .phone { width: min(290px, 84%); margin: 26px auto 0; }
-  .tonight { background-image: url(../art/song-night-phone.png); padding-top: 0; margin-top: 0; } .tonight .phone { order: 2; } .tonight .fine { padding-top: 60px; }
+  .sunup { height: auto; display: flex; flex-direction: column; } .sunup .text, .sunup .phone, .today { position: static; width: auto; } /* The words under the sea always start below the sun's reflection, however tall the ones above it are */ .sunup .text { margin-top: var(--top); min-height: 890px; } .today { order: 2; } .sunup .phone { order: 3; width: min(290px, 84%); }
+  .months, .pair, .tonight > .in:first-child { display: flex; flex-direction: column; align-items: stretch; } .months .say { order: -1; padding: 0; } .months figure { display: flex; align-items: center; gap: var(--pic); margin-top: var(--next); } .months figure img { width: 46%; } .months figcaption { max-width: none; }
+  .pair .over { padding-top: var(--part); display: block; } .pair .phone, .pair .over .phone { width: min(290px, 84%); margin: var(--pic) auto 0; }
+  .tonight { background-image: url(../art/song-night-phone.png); } .tonight .phone { order: 2; } .tonight .fine { padding-top: 60px; }
 }
